@@ -1,0 +1,46 @@
+/* One action on the cover. The two portraits share one destination. */
+.start .mast{pointer-events:none}
+.start .mast strong{letter-spacing:.12em}
+dialog.choosePhoto[open]{
+ width:min(540px,94vw);max-width:94vw;text-align:center;color:#fff5e1;
+ border:1px solid #efd39c8c;border-radius:26px;
+ background:radial-gradient(ellipse at 50% -45%,#785a6eab,transparent 64%),linear-gradient(151deg,#272540f7,#13142bf7);
+ box-shadow:0 25px 72px #08081c66,inset 0 1px 24px #e5bd8f09;
+}
+dialog.choosePhoto::backdrop{background:#090c21aa;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.choosePhoto .panelScroll{padding:30px 28px 20px}
+.choosePhoto .panelScroll>h2:first-child{font:600 26px/1.32 'Songti SC','STSong',serif;letter-spacing:.09em;margin:0;padding:0 27px;min-height:0}
+.choosePhoto .panelScroll>p{font:400 14px/1.6 'PingFang SC',sans-serif;color:#ffecd4cf;letter-spacing:.08em;margin:8px 0 20px}
+.samplePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+button.samplePicture{display:block;min-width:0;padding:5px;background:linear-gradient(#fbdeae2a,#7660712e);border-radius:20px;border:1px solid #fcd6a66b;transition:box-shadow .24s,border-color .24s,transform .24s;line-height:1}
+.samplePicture img{display:block;width:100%;object-fit:cover;object-position:50% 50%;border-radius:15px;aspect-ratio:1}
+.samplePicture img[alt=黑猫]{object-position:60% 50%}
+.samplePicture span{display:flex;align-items:center;justify-content:center;position:relative;font-size:17px;color:#ffe9c0;font-weight:500;letter-spacing:.14em;line-height:42px}
+.samplePicture svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;position:absolute;right:9px;opacity:.86}
+.samplePicture:hover,.samplePicture:focus-visible{border-color:#ffe5ac;box-shadow:0 3px 24px #f4bf7433;transform:translateY(-3px)}
+.samplePicture:active{transform:scale(.99)}
+.localChoice{margin-top:16px}
+.localChoice button{background:none;border:0;border-radius:5px;font-size:14px;color:#fff1d8;line-height:1.5;padding:8px 16px;text-decoration:underline;text-decoration-color:#f6d5a577;text-underline-offset:4px}
+.localChoice small{font:12px/1.65 'PingFang SC',sans-serif;display:block;letter-spacing:.05em;color:#cfcedd}
+@media(max-aspect-ratio:9/10){
+ .start .opening{padding-bottom:max(9svh,calc(env(safe-area-inset-bottom) + 30px))}
+ .start .openUpload{min-height:54px}
+}
+@media(max-width:540px){
+ .choosePhoto .panelScroll{padding:30px 14px 17px}
+ .choosePhoto .panelScroll>h2:first-child{font-size:22px}
+ .samplePair{gap:10px}
+ .samplePicture span{font-size:16px}
+ .samplePicture svg{right:4px;width:16px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ dialog.choosePhoto[open]{width:min(510px,90vw)}
+ .choosePhoto .panelScroll{padding:12px 18px}
+ .choosePhoto .panelScroll>h2:first-child{font-size:21px}
+ .choosePhoto .panelScroll>p{margin:2px 0 8px;font-size:12px}
+ .samplePair{max-width:calc(168dvh - 310px);margin:auto}
+ .samplePicture img{height:clamp(92px,calc(89dvh - 164px),221px)}
+ .samplePicture span{font-size:14px;line-height:30px}
+ .localChoice{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px}
+ .localChoice button{padding:8px;font-size:13px}
+}

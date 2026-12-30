@@ -1,0 +1,115 @@
+/* Small controls stay in the safe area even on cropped artwork. */
+.living,.motes{position:absolute;top:0;left:0;pointer-events:none}
+.motes{mix-blend-mode:screen}
+.vista:has(.living:not([hidden])) img.centerpiece{opacity:0}
+.snowStudy .vista[data-art="7"] .centerpiece{object-position:54% 38%}
+@media(orientation:portrait){
+  .snowStudy .vista[data-art="7"] .centerpiece{height:min(80dvh,162vw);object-fit:cover}
+}
+@media(orientation:landscape){
+  .snowStudy .story:has(.vista[data-art="7"]) .subtitles{padding-bottom:max(9dvh,42px)}
+  .snowStudy .story:has(.vista[data-art="7"]) .caption{font-size:clamp(16px,1.6vw,25px)}
+  .snowStudy .story:has(.vista[data-art="7"]) .subtitles.picking{padding-bottom:max(6dvh,24px)}
+}
+.sceneTools{display:flex;align-items:center;position:fixed;top:max(16px,env(safe-area-inset-top));right:max(3vw,env(safe-area-inset-right));gap:9px;z-index:4}
+.sceneTools button,.room .tune,button.tune,dialog .close,.focused .close,.start .mast .tune{
+ display:inline-flex;align-items:center;justify-content:center;line-height:1;min-width:44px;min-height:44px;
+ color:#fff3d7;border:1px solid #f9daa36e;background:#171329ac;box-shadow:0 3px 14px #110c2621;backdrop-filter:blur(14px);padding:0;border-radius:30px
+}
+.sceneTools .preferences{padding:0 14px;font-size:13px}
+.sceneTools button:hover,dialog .close:hover,button.tune:hover{background:#65495c;border-color:#ffe0b4}
+.mutedSlash{display:none}.off .mutedSlash{display:block}
+header button.tune{min-width:39px;min-height:39px}
+.tune svg{width:20px;display:block}
+dialog[open]{padding:0;overflow:hidden;max-height:min(94dvh,calc(100dvh - 18px));position:fixed}
+dialog[open] .close,dialog.focused[open] .close{position:absolute;top:10px;right:11px;z-index:5;float:none}
+.panelScroll{overflow:auto;overscroll-behavior:contain;max-height:min(93dvh,calc(100dvh - 22px));padding:26px clamp(20px,3.2vw,44px);box-sizing:border-box;scroll-padding-block:60px 12px}
+.panelScroll>h2:first-child,.panelScroll .preferencesBody h2{padding-right:49px;font-size:22px;line-height:1.35;min-height:35px}
+.collection .panelScroll{padding:24px 16px 14px}
+.focused .panelScroll{padding:0 15px 10px}
+.panelScroll .single img{max-height:calc(93dvh - 130px)}
+.panelScroll .single .row{justify-content:center}
+.preferencesBody{display:block;min-height:0;padding:0}
+.soundPanel{width:min(430px,94vw)}
+.soundPanel h3{font:500 15px/1.5 "PingFang SC",sans-serif;color:var(--gold)}
+.musicVolume{flex:1;min-width:100px;height:36px;accent-color:#f4ce92;cursor:pointer}
+.soundPanel .row:last-child{margin:22px 0 0;justify-content:space-between}
+.soundPanel p{font-size:13px;color:#f8e8d0bd}
+main .chapterCue{position:absolute;bottom:max(5.2dvh,calc(env(safe-area-inset-bottom,0px) + 10px));display:flex;gap:16px;justify-content:center;align-items:center;letter-spacing:.09em;color:#fff0d4c2;font-size:13px}
+.chapterCue button{padding:4px 13px;font-size:13px;min-height:35px;color:#ffe6ae}
+.subtitles.picking .chapterCue{color:#ffe5af}
+.single .row button:first-child,.single .row button:last-child{font-size:21px;padding:3px 14px}
+.profile .thumbs:before{content:'选择见面画面';flex-basis:100%;font-size:13px;line-height:1.45;letter-spacing:.1em;color:#ffe1a8}
+button:focus-visible,input:focus-visible{outline:2px solid #ffe1a0;outline-offset:3px}
+button:active:not(:disabled){filter:brightness(1.21)}
+.rack .choice.on:before{content:'✓';position:absolute;top:4px;right:5px;background:#ffe4ad;color:#4e2e38;border-radius:50%;width:18px;line-height:18px;font-size:13px}
+.rack .choice{position:relative}
+@media(max-width:700px){
+ .sceneTools{top:max(11px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));gap:6px}
+ .sceneTools .preferences{padding:0 12px}
+ .sceneTools button,dialog .close{min-width:41px;min-height:41px}
+ .room header button.tune,.start .mast .tune,header button.tune{min-width:35px;min-height:35px}
+ .room header strong{display:none}
+ .room header{gap:4px}
+ .room header button{font-size:12px;padding:7px}
+ .start .mast strong{letter-spacing:.02em}
+ .start .mast button.tune{background:#17132966}
+ .chapterCue{font-size:12px}
+ .focused .panelScroll{padding-inline:5px}
+ .single .row button{font-size:12px;padding:7px 9px}
+ .single .row button:first-child,.single .row button:last-child{font-size:19px;padding:4px 10px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .sceneTools{top:9px;right:12px}
+ .sceneTools button,.room header .tune{min-height:36px;min-width:36px}
+ main .chapterCue{bottom:7px;font-size:12px}
+ .chapterCue button{min-height:30px;font-size:12px}
+ .card .drama article{margin-top:40px;max-height:calc(100dvh - 66px)}
+}
+.modelBar,.facing{display:flex;align-items:center;justify-content:center}
+.modelBar{gap:12px;width:100%;min-width:0}
+.facing{padding:3px;border:1px solid #ffe2b35c;background:#171329bb;border-radius:32px;backdrop-filter:blur(14px)}
+.facing button{padding:6px 14px;background:transparent;border:none;color:white;font-size:13px}
+.facing button.on{color:#3a2440;font-weight:600;background:linear-gradient(#ffedc9,#e9be89);box-shadow:0 0 10px #ffd9ac30}
+.facing button:not(.on):hover{background:#fff2}
+.room .stage .pet-motion{touch-action:none}
+.room .stage .pet-motion:focus:not(:focus-visible){outline:none}
+@media(max-width:1100px){
+ .modelBar{gap:6px}
+ .facing button{padding:6px 10px}
+ .modelBar .identity{font-size:13px;padding:8px 12px}
+}
+@media(max-width:700px){
+ .sceneTools{left:12px;pointer-events:none}
+ .sceneTools button{pointer-events:auto}
+ .sceneTools .leave{margin-left:auto}
+ .modelBar .identity{font-size:12px;padding:8px 9px}
+ .facing button{font-size:12px;padding:6px 9px}
+ .room header .back,main header .back{min-width:36px;min-height:36px;font:23px/1 sans-serif;padding:5px}
+}
+@media(max-width:360px){.facing button{padding-inline:6px}.modelBar .identity{letter-spacing:-.035em}}
+@media(orientation:landscape) and (max-height:560px){
+ .room .illustrated .modelBar button{font-size:12px;padding:5px 7px}
+ .room .illustrated .modelBar button.identity{padding:7px 9px}
+}
+/* Keep the gallery title and dismissal target on the same bar while browsing. */
+dialog.collection .panelScroll,dialog.board .panelScroll{padding-top:0}
+dialog.collection .panelScroll>h2:first-child,dialog.board .panelScroll>h2:first-child{
+ position:sticky;top:0;z-index:2;display:flex;align-items:center;min-height:64px;
+ margin:0 -16px 10px;padding-left:18px;background:linear-gradient(110deg,#1b1d37,#292947);
+ border-bottom:1px solid #f3cf9544
+}
+dialog.board .panelScroll{padding-inline:16px}
+dialog[open].collection,dialog[open].focused,dialog[open].board{padding:0}
+header .back{min-width:40px;min-height:40px;line-height:1.1}
+@media(max-width:680px){main:not(.start) header strong{display:none}}
+@media(orientation:landscape) and (max-height:540px){
+ header .back{min-width:34px;min-height:34px}
+ main.card .drama article{max-height:calc(100dvh - 72px)}
+}
+@media(orientation:landscape) and (max-height:550px){
+ .sceneTools{right:max(12px,calc(env(safe-area-inset-right,0px) + 5px))}
+ main .chapterCue{bottom:max(7px,env(safe-area-inset-bottom,0px))}
+ .subtitles{padding-bottom:max(14dvh,calc(env(safe-area-inset-bottom,0px) + 35px))}
+ .subtitles.picking{padding-bottom:max(12dvh,calc(env(safe-area-inset-bottom,0px) + 23px))}
+}
