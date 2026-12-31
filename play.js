@@ -24,7 +24,7 @@ if(location.search==='?scene=03'){
 if(snowStudy){
  p=5;page='human'
  const look=db.looks[5]
- look.sex='male';(look.portraits??={}).male=7
+ look.sex='male';delete look.storyCloth;(look.portraits??={}).male=7
 
 }
 const current=()=>page==='card'&&viewedCard?viewedCard:directStory||db.looks[p],mine=i=>db.self.includes(i),models=()=>ids.filter(i=>!mine(i)),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
@@ -62,12 +62,70 @@ function renderLook(s){return figure(s)}
 const printNames=['樱花秋千','花房来信','月下追蝶','夜曲未央','樱花单车','湖心夕照','星图秘语','初雪之约']
 printNames.push('樱桃来客','莓果午后','金蝶之夜','烛影琴声','向阳之约','晴日花房','守灯人','海岸晚风','雪落梅枝','冰晶晨光','湖上夜读','月下书页')
 const decks=[[[8,9],[0,1,4,5]],[[12],[13]],[[14],[15]],[[16],[17]],[[18],[19]],[[2,3,6,7],[10,11]]]
-function deck(s){return decks[s.p][+(s.sex==='female')]}
+function deck(s){const g=+(s.sex==='female');return [...new Set([...decks[s.p][g],...outfitCards[s.p][g]])]}
 function printIndex(s){
  const list=deck(s),chosen=s.portraits?.[s.sex]
  return list.includes(chosen)?chosen:list[+(s.cloth===2)]??list[0]
 }
-function albumPicture(s){return art[printIndex(s)]}
+// Each row is a pet, then male/female. Column 4 is the original dress where offered.
+// A card is the combination of the painting and garment. Accessories never change either one.
+const outfitCards=[
+ [[9,20,21,8,50],[48,4,1,49,0]],
+ [[12,24,26,25],[27,29,13,28]],
+ [[31,14,30,32],[34,35,15,33]],
+ [[36,38,16,37],[39,40,17,41]],
+ [[42,18,43,44],[45,19,47,46]],
+ [[3,6,7,2,51],[11,10,22,23,52]]
+]
+const outfitCard=(s,sex=s.sex)=>outfitCards[s.p][+(sex==='female')][s.cloth]
+// Use one illustration for the invitation, animated scene and saved image.
+window.storyExtras={"20":{"title":"逐浪扬帆","face":[491.8,241.2,603.5,212.2,584.8,335.3,1086,722],"tone":"sea","group":"丁"},"21":{"title":"雪夜拿铁","face":[500.8,185.8,609.8,157.2,589.6,281.5,1086,722],"tone":"candle","group":"丁"},"22":{"title":"白马蔷薇","face":[479.8,220,577.7,189.2,567.9,298.9,1086,722],"tone":"petal","group":"丁"},"23":{"title":"天灯寄愿","face":[411.7,237.6,507.2,202.9,502.8,310.9,1086,722],"tone":"fire","group":"丁"},"24":{"title":"逐风扬帆","face":[382,186,479,212,407.4,289.3,788,660],"tone":"sun","group":"乙"},"25":{"title":"星灯奏鸣","face":[372,167,466,192,400.9,265.3,788,660],"tone":"sun","group":"乙"},"26":{"title":"青荫红果","face":[364,169,464,190,402.2,268.6,788,660],"tone":"sun","group":"乙"},"27":{"title":"紫藤秋千","face":[368,207,458,176,443.9,266.4,788,660],"tone":"sun","group":"乙"},"28":{"title":"草莓藏心","face":[370,197,463,163,450.4,259.6,788,660],"tone":"sun","group":"乙"},"29":{"title":"星火映河","face":[339,212,436,177,423.1,276.5,788,660],"tone":"sun","group":"乙"},"30":{"title":"雨夜共伞","face":[387,232,478,215,448.7,317.5,788,660],"tone":"sun","group":"乙"},"31":{"title":"烛下落笔","face":[377,197,467,180,439.7,276.5,788,660],"tone":"sun","group":"乙"},"32":{"title":"雪岭誓言","face":[365,204,457,187,429.2,285.5,788,660],"tone":"sun","group":"乙"},"33":{"title":"假面之约","face":[383,260,478,239,449.2,336.7,788,660],"tone":"sun","group":"乙"},"34":{"title":"青鸟来信","face":[354,230,446,206,424,301.6,788,660],"tone":"sun","group":"乙"},"35":{"title":"星月对弈","face":[386,258,480,242,448.1,339.6,788,660],"tone":"sun","group":"乙"},"36":{"title":"落日启航","face":[532,162,608,190,548,254,944,531],"tone":"snow","group":"甲"},"37":{"title":"剧院赠花","face":[437,158,533,168,479,256,944,531],"tone":"snow","group":"甲"},"38":{"title":"雪夜同伞","face":[479,172,569,212,489,282,944,531],"tone":"snow","group":"甲"},"39":{"title":"草莓晨光","face":[465,209,547,169,545,263,960,540],"tone":"snow","group":"甲"},"40":{"title":"掌上星辰","face":[459,182,532,144,534,228,944,531],"tone":"snow","group":"甲"},"41":{"title":"金鱼灯会","face":[453,200,533,156,532,247,960,540],"tone":"snow","group":"甲"},"42":{"title":"桂香入袖","face":[479.3,199.3,585,236.3,497,329,960,540],"tone":"sea","group":"丙"},"43":{"title":"雨夜候车","face":[428,168.7,519.3,196,446,285.7,960,540],"tone":"sea","group":"丙"},"44":{"title":"玫瑰邀舞","face":[467.3,155.7,564.7,174.7,501.3,266.3,960,540],"tone":"sea","group":"丙"},"45":{"title":"指尖停蝶","face":[476.3,215.3,578.3,192.3,553,302.3,960,540],"tone":"sea","group":"丙"},"46":{"title":"锦鲤花灯","face":[475,232.7,583.3,209.7,555,325,960,540],"tone":"sea","group":"丙"},"47":{"title":"海风入画","face":[449.7,214.3,555,189.7,532,305.3,960,540],"tone":"sea","group":"丙"},"48":{"title":"落樱轻舟","face":[565.8,208.2,635.3,172.3,635,251.7,1086,722],"tone":"petal","group":"丁"},"49":{"title":"雪中秋千","face":[523.7,195.1,594.5,156.2,604.6,238.3,1086,722],"tone":"snow","group":"丁"},"50":{"title":"花泉琴音","face":[450,186,524,157,520.5,243.1,960,540],"tone":"petal","group":"戊"},"51":{"title":"月廊鹤影","face":[470,203,547,183,529.4,272.1,960,540],"tone":"candle","group":"戊"},"52":{"title":"海螺听潮","face":[480,174,575,144,565.7,237.5,960,540],"tone":"sea","group":"戊"}}
+for(const [key,info] of Object.entries(window.storyExtras)){
+ printNames[+key]=info.title
+ art[+key]=data.landscapes[+key]='assets/'+key+'.webp'
+}
+
+window.DressArt={url:i=>data.landscapes[i]}
+function wearStory(s,sex=s.sex){
+ const i=outfitCard(s,sex)
+ if(i==null)return false
+ const previous=printIndex(s)+':'+(s.storyCloth??s.cloth),next=i+':'+s.cloth
+ if(previous!==next){
+  // A paused conversation belongs to its own card. Completed stories already live in the album.
+  if(!s.collected&&(s.line||s.scene||s.result)){
+   const {scene,line,result,choices,greeting,storyVersion}=s
+   ;(s.pausedStories??={})[previous]={scene,line,result,choices,greeting,storyVersion}
+  }
+  Object.assign(s,{scene:0,line:0,result:'',choices:[],greeting:undefined,storyVersion:2,collected:false,after:false},s.pausedStories?.[next])
+  if(s.pausedStories)delete s.pausedStories[next]
+ }
+ s.sex=sex
+ s.storyCloth=s.cloth
+ ;(s.portraits??={})[sex]=i
+ return true
+}
+// Previously collected stories and direct links always display the unmodified painting.
+function printSource(i,cloth,portrait){
+ const dressed=cloth>=0&&window.DressArt?.url(i,cloth,portrait)
+ return dressed||(portrait?art[i]:data.landscapes?.[i])
+}
+// Horizontal crop offsets derived from the eye positions in the wide and original 3:4 paintings.
+// The special snow scene (07) retains its independently calibrated portrait frame.
+const printFocus=[52,50,54,54,51,48,50,46,46,47,47,51,48,50,46,48,47,51,50,48]
+for(const [i,{face:f}] of Object.entries(window.storyExtras)){
+ printFocus[i]=Math.max(0,Math.min(100,Math.round(100*((f[0]+f[2])/(2*f[6])-.2)/.6)))
+}
+function portraitPicture(s,cls,alt=''){
+ const i=printIndex(s),cloth=s.storyCloth??-1
+ const wide=printSource(i,cloth,false),tall=printSource(i,cloth,true)
+ const source=wide?'<source media="(orientation:landscape)" srcset="'+wide+'">':''
+ const frame=cloth>=0&&i!==7&&wide&&wide===tall?' data-wide style="--focus-x:'+printFocus[i]+'%"':''
+ const hidden=cls==='vista'?' aria-hidden="true"':''
+ return '<picture class="'+cls+'" data-art="'+i+'" data-cloth="'+cloth+'"'+frame+hidden+'>'+source+img(tall,cls==='vista'?'centerpiece':'',alt)+'</picture>'
+}
+function cardTitle(s){
+ return printNames[printIndex(s)]+(s.storyCloth==null?'':' · '+clothName({...s,cloth:s.storyCloth}))
+}
 const voice=new Audio()
 voice.volume=1
 const actor=s=>data.cast[2*s.p+ +(s.sex==='female')]
@@ -107,27 +165,21 @@ function say(s){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)voice.pause()})
 function lead(s){
- const i=printIndex(s),wide=data.landscapes?.[i]
- const source=wide?'<source media="(orientation:landscape)" srcset="'+wide+'">':''
- return '<picture class="vista" data-art="'+i+'" aria-hidden="true">'+source+img(art[i],'centerpiece')+'</picture>'+atelierUI.controls()
-}
-function portraitPicker(s){
- if(deck(s).length<2)return ''
- const i=printIndex(s)
- return '<div class="thumbs" role="group" aria-label="选择剧情画面">'+deck(s).map(k=>
-  btn('choose:'+k,img(art[k],'',printNames[k])+'<span>'+printNames[k]+'</span>',k===i?'on':'','aria-pressed="'+(k===i)+'"')
- ).join('')+'</div>'
+ return portraitPicture(s,'vista')+atelierUI.controls()
 }
 function galleryView(){
- openBox('<h2>人物卡册</h2><div class="prints">'+art.map((x,i)=>btn('print:'+i,img(x,'',printNames[i])+'<span>'+(i>=4?'候选 · ':'')+printNames[i]+'</span>')).join('')+'</div>')
+ openBox('<h2>人物卡册</h2><div class="prints">'+art.map((x,i)=>btn('print:'+i,img(x,'',printNames[i])+'<span>'+printNames[i]+'</span>')).join('')+'</div>')
  dialog.className='collection'
 }
 function inspectPrint(i){
  openBox(`<div class="single">${img(art[i],'',printNames[i])}<h2>${printNames[i]}</h2>${row(btn('print:'+((i+art.length-1)%art.length),'‹','','aria-label="上一张"'),btn('collection','全部卡面'),btn('saveprint:'+i,'保存原图','gold'),btn('print:'+((i+1)%art.length),'›','','aria-label="下一张"'))}</div>`)
  dialog.className='focused';dialog.style.setProperty('--art-bg','url("'+art[i]+'")')
 }
-function downloadPrint(i){
- const a=document.createElement('a');a.href=art[i];a.download=printNames[i]+'.png';a.click()
+function downloadPrint(i,s){
+ const visible=main.querySelector('.vista img')?.currentSrc
+ const src=s?.storyCloth==null?art[i]:visible||printSource(i,s.storyCloth,matchMedia('(orientation:portrait)').matches)
+ const ext=src.startsWith('data:image/webp')||/\.webp(?:$|[?#])/i.test(src)?'.webp':'.png'
+ const a=document.createElement('a');a.href=src;a.download=(s?cardTitle(s):printNames[i])+ext;a.click()
 }
 function openBox(html){
  dialog.className=''
@@ -152,6 +204,7 @@ function startPreview(){
 }
 function preview(i){
  p=5;db.self=[5];db.looks[p]={...blank(p),cloth:1};tool='cloth';compare=false;step=0
+ if(i>=2)wearStory(current())
  if(i===3)current().line=story[p].scenes[0].lines.findIndex(l=>l.startsWith(story[p].name+'：'))
  page=['start','room','form','story'][i];render()
 }
@@ -200,21 +253,29 @@ function room(s){
  return `<section class="studio${petWear.illustrated(p)?' illustrated':''}">${rail}<div class="center">
  <div class="modelBar">${compare&&petWear.illustrated(p)&&!s.salon?groomRoom.pair(s):btn('shelf',(mine(p)?'我的宠物':petWear.illustrated(p)?'造型模特':'试衣模特')+'　·　'+names[p]+'　⌄','identity')+facing}</div>
  <div class="stage">${img(compare?figure(s):renderLook(s),'actor',names[p])}${compare?img(figure(old),'before')+'<div class="line"></div><input aria-label="造型前后" type="range" value="50">':''}</div>
- ${row(mine(p)?btn('original','原照'):'',btn('save','保存造型'),petWear.illustrated(p)&&!s.salon?btn(s.bathed?'salon:1':'bathe',s.bathed?'去试衣':'洗澡吹干','gold'):btn('humanize',s.cloth<0?'先挑一件衣服':'看看它变成人','gold',s.cloth<0?'disabled':''))}</div>${options(s)}</section>`
+ ${row(mine(p)?btn('original','原照'):'',btn('save','保存造型'),petWear.illustrated(p)&&!s.salon?btn(s.bathed?'salon:1':'bathe',s.bathed?'去试衣':'洗澡吹干','gold'):btn('humanize',outfitCard(s)==null?'先挑一件衣服':'看看它变成人','gold',outfitCard(s)==null?'disabled':''))}</div>${options(s)}</section>`
 }
 function form(s,v){
  let fields=['它平时有点','它有个习惯','它想亲近我时会']
  return `<section class="duo"><div class="paper">${img(photos[p],'',names[p])}</div><article><small>${mine(p)?'我的宠物':'试衣模特'}　/　${names[p]}</small><h1>${mine(p)?'说说你家的它':'说说它的性格'}</h1>
  ${fields.map((f,i)=>v===2&&step!==i?'':`<label>${f}<input maxlength="48" data-field="${i}" value="${esc(s.traits[i])}"></label>`).join('')}
- ${row(...['女主','男主'].map((n,i)=>btn('sex:'+i,n,s.sex===['female','male'][i]?'on':'')))}
+ ${row(...['女主','男主'].map((n,i)=>btn('sex:'+i,n,s.sex===['female','male'][i]?'on':'','aria-pressed="'+(s.sex===['female','male'][i])+'"')))}
  ${row(v===2&&step?btn('prev','上一句'):'',btn('profile',v===2&&step<2?'下一句':'查看人物设定','gold'))}</article></section>`
 }
 function profile(s,t){
- return `<section class="duo"><div class="sil">${img(renderLook(s))}</div><article><small>人物设定　·　${t.world}</small><h1>${t.name}</h1><p>${esc(s.traits.join('。'))}。</p><p>${t.bio}</p><small>预设故事 · 你的填写会保留在档案里</small>${portraitPicker(s)}${row(btn('go:form','再改改'),btn('transform','和它见面','gold'))}</article></section>`
+ const i=printIndex(s)
+ const meet=btn('transform',portraitPicture(s,'meetPicture',cardTitle(s))+
+   '<span class="meetCaption"><span>'+printNames[i]+'</span><span class="gold">和它见面</span></span>',
+   'meetCard','aria-label="和'+t.name+'见面，'+printNames[i]+'"')
+ return `<section class="duo"><div class="sil">${img(renderLook(s),'',names[s.p]+'穿着'+clothName(s))}</div>
+ <article><div class="lookTitle"><small>${names[s.p]}　·　${clothName(s)}</small>${btn('redress','换一件衣服')}</div>
+ <h1>${t.name}</h1><p>${esc(s.traits.join('。'))}。</p><p>${t.bio}</p>
+ <small>预设故事 · 你的填写会保留在档案里</small>${meet}</article></section>`
 }
 function human(s){
  const continuing=!s.collected&&(s.scene||s.line||s.result)
- return '<section class="cinema storyStart">'+lead(s)+btn('begin',continuing?'继续剧情':'开始剧情','gold begin')+'</section>'
+ const invitation=printIndex(s)===7?'<div class="snowMeeting"><span>初雪之约</span><small>轻触他的手心或脸颊</small></div>':''
+ return '<section class="cinema storyStart">'+lead(s)+invitation+btn('begin',continuing?'继续剧情':'开始剧情','gold begin')+'</section>'
 }
 function answer(s,i){
  const reply=readBeat(s).options?.[i]
@@ -229,7 +290,11 @@ function advanceStory(s){
  }else if(s.scene<2){
   s.scene++;s.line=1;s.result=''
  }else{
-  if(!s.collected){s.collected=true;db.cards.unshift(structuredClone(s))}
+  if(!s.collected){
+   s.collected=true
+   const {pausedStories,...snapshot}=s
+   db.cards.unshift(structuredClone(snapshot))
+  }
   return 'card'
  }
  return 'story'
@@ -257,7 +322,7 @@ function refreshBeat(s){
 }
 function leaveStory(){
  if(review){resumePreview();render()}
- else go(page==='human'&&!directStory?'profile':'room')
+ else go(page==='human'&&current().storyCloth!=null?'profile':'room')
 }
 function resumePreview(){
  if(!review)return
@@ -284,12 +349,12 @@ function card(s,t){
  const recap=path.length?'<details><summary>回看我们的对话</summary><ol class="storyTrail">'+path.map(([choice,words,action])=>'<li><strong>'+esc(choice)+'</strong><span>'+esc(t.name)+'：“'+esc(words)+'”</span><div>'+esc(action)+'</div></li>').join('')+'</ol></details>':''
  const done=review?btn('resume','回到试玩','gold'):btn('go:room','收好故事卡','gold')
  const controls=viewedCard?row(btn('download','保存原图','gold'),btn('album','返回相册')):row(done)
- return '<section class="drama">'+lead(s)+'<article><small>故事卡　/　'+printNames[printIndex(s)]+'</small><h1>'+t.card+'</h1><p>'+esc(end)+'</p>'+recap+controls+'</article></section>'
+ return '<section class="drama">'+lead(s)+'<article><small>故事卡　/　'+cardTitle(s)+'</small><h1>'+t.card+'</h1><p>'+esc(end)+'</p>'+recap+controls+'</article></section>'
 }
 function album(){
  let list=tab===0?db.self.map(i=>db.looks[i]):tab===1?db.saved:db.cards
  return `<section class="book"><h1>相册</h1>${row(...['我的宠物','我的造型','我的故事卡'].map((s,i)=>btn('tab:'+i,s,tab===i?'on':'')))}
- <div class="grid">${list.map((s,i)=>btn('restore:'+i,img(tab===0?photos[s.p]:tab===1?renderLook(s):albumPicture(s))+`<br>${tab===2?story[s.p].card+'<small class="route">'+esc(storyTrail(s).map(x=>x[0]).join(' · '))+'</small>':names[s.p]+' · '+clothName(s)}`)).join('')||'<p>这里还没有收藏</p>'}</div>${row(btn('upload','添加宠物'),btn('go:room','回试衣间'))}</section>`
+ <div class="grid">${list.map((s,i)=>btn('restore:'+i,(tab===2?portraitPicture(s,'albumPicture',cardTitle(s)):img(tab===0?photos[s.p]:renderLook(s)))+`<br>${tab===2?cardTitle(s)+'<small class="route">'+esc(storyTrail(s).map(x=>x[0]).join(' · '))+'</small>':names[s.p]+' · '+clothName(s)}`)).join('')||'<p>这里还没有收藏</p>'}</div>${row(btn('upload','添加宠物'),btn('go:room','回试衣间'))}</section>`
 }
 function render(){
  voice.pause();clearTimeout(introTimer);document.querySelector('output').textContent=''
@@ -384,7 +449,6 @@ document.onclick=async e=>{
  case 'remove':db.self=db.self.filter(x=>x!==p);db.looks[p]=blank(p);p=db.self[0]??5;return go('photo')
  case 'choose':
   if(page==='photo')p=i
-  else if(deck(s).includes(i))(s.portraits??={})[s.sex]=i
   break
  case 'enter':return firstVisit.enter(p,main.querySelector('.paper img'),false)
  case 'go':return go(a)
@@ -397,8 +461,11 @@ document.onclick=async e=>{
  case 'wear':s[tool]=tool==='tone'?color[i]:i;break
  case 'compare':compare=!compare;break
  case 'save':db.saved.unshift(structuredClone(s));if(!review)remember();return notice('造型已保存到相册')
- case 'humanize':step=0;return go('form')
- case 'sex':s.sex=i?'male':'female';break
+ case 'redress':return pick(p)
+ case 'humanize':
+  if(!wearStory(s))return notice('先挑一件衣服')
+  step=0;return go('form')
+ case 'sex':wearStory(s,i?'male':'female');break
  case 'prev':step--;break
  case 'profile':
   s.traits=s.traits.map((x,j)=>x.trim()||values[p][j+1])
@@ -418,7 +485,7 @@ document.onclick=async e=>{
  case 'collection':return galleryView()
  case 'print':return inspectPrint(i)
  case 'saveprint':downloadPrint(i);return inspectPrint(i)
- case 'download':return downloadPrint(printIndex(s))
+ case 'download':return downloadPrint(printIndex(s),s)
  case 'album':tab=page==='card'?2:page==='room'?1:0;return go('album')
  case 'tab':tab=i;break
  case 'restore':

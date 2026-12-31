@@ -7,7 +7,7 @@ window.petWear = (() => {
   const loadPart=src=>new Promise((resolve,reject)=>{
     const el=document.createElement('script')
     el.onload=resolve;el.onerror=()=>reject(Error('缺少试穿素材 '+src))
-    el.src=new URL(src,baseURL);document.head.append(el)
+    el.src=new URL(src+(['昼夜/光影.js','美容台/模型/曲面.js'].includes(src)?'?v=gesture-1231a':''),baseURL);document.head.append(el)
   })
   async function originals(){
     await Promise.all(['portrait.js','dog/dog.js','cat/cat.js','shoes/shoes.js','rig.js',

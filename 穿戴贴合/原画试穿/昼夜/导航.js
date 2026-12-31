@@ -1,7 +1,7 @@
 'use strict'
 window.atelierUI=(()=>{
  const sheet=document.createElement('link')
- sheet.href=new URL('舞台.css',document.currentScript.src)
+ sheet.href=new URL('舞台.css?v=gesture-1231a',document.currentScript.src)
  sheet.rel='stylesheet';document.head.append(sheet)
  const note='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 17V6l11-3v12M9 9l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.3"/><ellipse cx="17" cy="16" rx="3" ry="2.3"/><path class="mutedSlash" d="M3 3l18 18"/></svg>'
  const cross='<svg viewBox="0 0 24 24" fill="none" width="21" height="21" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>'

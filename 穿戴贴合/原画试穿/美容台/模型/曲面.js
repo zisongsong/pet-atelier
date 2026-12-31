@@ -136,9 +136,14 @@ window.salonModel=(()=>{
   const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
   function begin(name){parts.push({name,start:ids.length})}
   function end(){const a=parts.at(-1);a.count=ids.length-a.start}
-  function quad(n,cols){
+  // The side painting shares one skin across the ear and the back. Trace
+  // the topline from rump to withers in its 640-wide reference space.
+  const overlap=!c&&!dirty&&(cut===3||headScale>1)
+  const topline=x=>248+.19*(x-245)
+  const fringe=[]
+  function quad(n,cols,indices=ids){
     const a=n-cols-1,b=a+1
-    ids.push(a,b,n-1,n-1,b,n)
+    indices.push(a,b,n-1,n-1,b,n)
   }
   function sculpt(X,Y,front){
     const hx=front?(c?319:324):(c?386:420),hy=front?(c?165:174):(c?171:190)
@@ -164,7 +169,11 @@ window.salonModel=(()=>{
     }else if(cut===3){
      sx+=.15*ear*wool;sy+=.095*ear*wool
     }
-    const mass=clamp(wool*.7+.3)*head
+    // Let the near ear hang over the back without pulling down the body.
+    // Keep a little give at the roots and blend into the cheek at the neck.
+    const back=overlap&&!front?ramp(Y,topline(X)-10,topline(X))*ramp(X,397,330):0
+    const free=head*(1-.93*back)
+    const mass=clamp(wool*.7+.3)*free
     const stomach=ramp(Y,237,334)*ramp(Y,482,385)
     const core=front?320:c?327:300
     const leg=ramp(Y,324,419)
@@ -178,7 +187,7 @@ window.salonModel=(()=>{
     }
     dx+=xx*sx*mass
     dy+=yy*sy*mass
-    if(!c&&cut===3)dy+=head*(44*ear*wool*wool+12*temple)
+    if(!c&&cut===3)dy+=free*(44*ear*wool*wool+12*temple)
     if(dirty)dy+=head*(7*ear+3.5*cheek)
     if(!dressed||c){
      const length=dirty?.05:cut===2?-.14:c&&cut===3?-.20:groom*.53
@@ -209,11 +218,16 @@ window.salonModel=(()=>{
     const weight=(c?.51:.47)+.098*tail-(c?.10:-.012)*head
     const nx=B.nx,ny=B.ny,nz=sqrt(max(.14,1-.74*nx*nx-.75*ny*ny))
     const len=(A.len+B.len)*.5
-    list.push({X,Y,U,V,z0,z1,A,B,depth,pivot,yaw,radius,head,tail,shin,chest,hip,toes,weight})
+    // Keep translucent tips in front of the coat. Draw them after the
+    // torso so their alpha blends over fur, even with depth writes enabled.
+    const near=overlap&&X>228&&X<405&&Y>125&&Y<topline(X)
+    const lift=near?29*ramp(Y,topline(X),topline(X)-10)*ramp(X,395,343):0
+    list.push({X,Y,U,V,z0:z0+lift,z1,A,B,depth,pivot,yaw,radius,head,tail,shin,chest,hip,toes,weight})
     verts.push(0,0,0,0,X,Y,U,V,nx,ny,nz,0,0,1,0,0)
     if(len>1.4&&Y>60&&Y<511&&X>36&&X<573)roots.push([n,len,nx,ny,head,tail])
-    if(n>N&&n%(N+1))quad(n,N+1)
+    if(n>N&&n%(N+1))quad(n,N+1,near?fringe:ids)
   }
+  for(const i of fringe)ids.push(i)
   end()
   // The side pose has one forepaw in the air. Its detached patch is driven
   // by shoulder, elbow and carpus. It folds behind the chest as the paw
@@ -338,10 +352,14 @@ window.salonModel=(()=>{
       const wrist=a+.21*arc-.09*follow*(1-bend)
       const c1=cos(a),s1=sin(a),c2=cos(wrist),s2=sin(wrist)
       const ax=lerp(433,372,bend)+1.32*sway,ay=lerp(305,318,bend)-air*3.2-raise*3
+      // The trimmed chest recedes under the separate raised-paw patch. Follow
+      // it only at the shoulder, tapering to zero before the wrist and front pose.
+      const rootInset=!dirty&&!dressed?(133*min(0,bulk)-8*raise)*(1-bend):0
       const ex=ax+57*c1+57*s1,ey=ay+57*s1-57*c1
       for(let k=armStart*16;k<capStart*16;k+=16){
         const X=v[k+4],Y=v[k+5],elbow=ramp(X-Y,190,292)
         v[k]=lerp(ax+(X-433)*c1-(Y-305)*s1,ex+(X-490)*c2-(Y-248)*s2,elbow)
+        v[k]+=rootInset*ramp(X-Y,255,104)
         v[k+1]=lerp(ay+(X-433)*s1+(Y-305)*c1,ey+(X-490)*s2+(Y-248)*c2,elbow)-17*ramp(t,.442,.51)*elbow
         v[k+2]=-57+29*bell(X,Y,554,185,36,35)
         v[k+13]=t<.539?1:0

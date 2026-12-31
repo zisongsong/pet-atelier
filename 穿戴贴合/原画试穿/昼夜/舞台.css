@@ -1,6 +1,25 @@
 /* Small controls stay in the safe area even on cropped artwork. */
 .living,.motes{position:absolute;top:0;left:0;pointer-events:none}
 .motes{mix-blend-mode:screen}
+.snowMeeting{display:none}
+@media(orientation:portrait){
+ .storyStart .vista[data-art="7"]{--scene-h:min(65dvh,108vw);background:linear-gradient(#1e203a,#100d1d)}
+ .cinema.storyStart .vista[data-art="7"] .centerpiece{
+   position:absolute;inset:max(0px,calc(35dvh - var(--scene-h)/2)) 0 auto;
+   height:var(--scene-h);object-fit:cover;object-position:39% 38%;
+   mask-image:linear-gradient(transparent,#000 12%,#000 91%,transparent)
+ }
+ .storyStart:has(.snowMeeting){padding-bottom:max(9dvh,calc(env(safe-area-inset-bottom,0px) + 12px))}
+ .snowMeeting{position:absolute;bottom:calc(max(9dvh,env(safe-area-inset-bottom,0px) + 12px) + 50px + 3dvh);display:grid;text-align:center;gap:1.4dvh;color:#fff3df;text-shadow:0 1px 9px #100d1d}
+ .snowMeeting span{font-size:clamp(18px,3dvh,27px);letter-spacing:.26em;text-indent:.26em}
+ .snowMeeting small{font-size:14px;letter-spacing:.09em;color:#ecdccd}
+ .storyStart:not(:has(.living[data-arm-bones="22"])) .snowMeeting small{visibility:hidden}
+}
+@media(orientation:portrait) and (max-height:690px){
+ .snowMeeting span{display:none}
+ .storyStart:has(.snowMeeting){padding-bottom:max(4dvh,env(safe-area-inset-bottom,0px))}
+ .snowMeeting{bottom:calc(7dvh + 50px)}
+}
 .vista:has(.living:not([hidden])) img.centerpiece{opacity:0}
 .snowStudy .vista[data-art="7"] .centerpiece{object-position:54% 38%}
 @media(orientation:portrait){
@@ -39,7 +58,66 @@ main .chapterCue{position:absolute;bottom:max(5.2dvh,calc(env(safe-area-inset-bo
 .chapterCue button{padding:4px 13px;font-size:13px;min-height:35px;color:#ffe6ae}
 .subtitles.picking .chapterCue{color:#ffe5af}
 .single .row button:first-child,.single .row button:last-child{font-size:21px;padding:3px 14px}
-.profile .thumbs:before{content:'选择见面画面';flex-basis:100%;font-size:13px;line-height:1.45;letter-spacing:.1em;color:#ffe1a8}
+.profile .lookTitle,.meetCaption{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.profile .lookTitle button{font-size:13px;padding:6px 13px}
+.profile article{width:min(45vw,480px);padding:clamp(22px,2.4vw,34px)}
+.profile article h1{margin:6px 0}
+.profile article p{margin:8px 0 12px;line-height:1.65;overflow-wrap:anywhere}
+.profile .meetCard{width:100%;display:block;position:relative;overflow:hidden;padding:0;border:1px solid #f3d394b5;border-radius:14px;margin:15px 0 0;background:#131329;box-shadow:0 5px 15px #0003}
+.meetPicture,.meetPicture img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.meetCaption{position:absolute;inset:auto 0 0;padding:34px 14px 12px;color:#fff9ed;background:linear-gradient(transparent,#0e0923d9);font:600 20px/1.4 "Songti SC",serif;letter-spacing:.08em}
+.meetCaption .gold{font:600 14px/1.5 "PingFang SC",sans-serif;border:1px solid #ffedc0;border-radius:24px;padding:9px 18px;letter-spacing:.04em}
+.meetCard:hover{outline:2px solid var(--gold);outline-offset:3px}
+.albumPicture img{object-fit:cover;object-position:50% 24%;border-radius:6px}
+@media(orientation:portrait){
+ .meetPicture,.meetPicture img{aspect-ratio:5/3;object-position:50% 4%}
+ .snowStudy .meetPicture[data-art="7"] img{object-position:54% 38%}
+}
+@media(max-width:900px){
+ .profile article{width:48vw;padding:18px}
+ .meetCaption{font-size:17px;padding:24px 10px 10px}
+ .meetCaption .gold{font-size:13px;padding:7px 12px}
+}
+@media(max-width:680px){
+ .profile article{width:min(100%,430px);font-size:14px}
+ .profile .duo .sil{height:clamp(125px,25svh,226px)}
+ .profile article p{line-height:1.55;margin:6px 0 10px}
+ .profile article small{font-size:12px}
+ .profile .meetCard{margin-top:12px}
+}
+@media(min-width:681px) and (max-height:980px){
+ .profile.g2.v2 .duo{gap:8px}
+ .profile.g2.v2 .duo .sil{height:clamp(130px,calc(100svh - 616px),32svh)}
+ .profile.g2.v2 article{width:min(48vw,440px);padding:20px;font-size:15px}
+}
+@media(max-width:680px) and (max-height:735px){
+ .profile .duo .sil{height:19svh}
+ .profile .duo{gap:8px}
+ .profile article{padding:12px;font-size:13px}
+ .profile article h1{font-size:23px;margin:3px 0}
+ .profile article p{margin:5px 0 7px;line-height:1.45}
+ .profile .meetCard{margin-top:8px}
+ .profile .meetPicture,.profile .meetPicture img{aspect-ratio:1.85}
+}
+@media(orientation:landscape) and (max-height:650px){
+ .profile header{min-height:54px}
+ .profile .duo,.profile.g2.v2 .duo{flex-direction:row;gap:2vw;min-height:calc(100svh - 60px);align-items:flex-start}
+ .profile .duo .sil,.profile.g2.v2 .duo .sil{width:39vw;height:70svh;position:sticky;top:14svh;margin-top:6svh}
+ .profile .duo article,.profile.g2.v2 .duo article{width:min(50vw,460px);padding:12px 15px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:7px;font-size:14px}
+ .profile article h1{font-size:24px;grid-column:1;grid-row:1;margin:0}
+ .profile .lookTitle{grid-column:2;grid-row:1;justify-content:flex-end}
+ .profile article small,.profile .lookTitle button{font-size:12px;letter-spacing:0}
+ .profile article p,.profile article>small,.profile article .meetCard{grid-column:1/-1;margin:0}
+ .profile article .meetCard{grid-row:2}
+ .profile .meetPicture,.profile .meetPicture img{aspect-ratio:16/9}
+}
+/* The portrait crop follows the eye line of each original print. Use the same frame for art, rig and particles. */
+.albumPicture[data-wide] img{object-position:var(--focus-x) top}
+@media(orientation:portrait){
+ .vista[data-wide] .centerpiece{height:min(82dvh,145vw);object-fit:cover;object-position:var(--focus-x) top}
+ .meetPicture[data-wide]{position:relative;overflow:hidden}
+ .profile .meetPicture[data-wide] img{position:absolute;inset:0 0 auto;height:auto;aspect-ratio:9/10;object-fit:cover;object-position:var(--focus-x) top}
+}
 button:focus-visible,input:focus-visible{outline:2px solid #ffe1a0;outline-offset:3px}
 button:active:not(:disabled){filter:brightness(1.21)}
 .rack .choice.on:before{content:'✓';position:absolute;top:4px;right:5px;background:#ffe4ad;color:#4e2e38;border-radius:50%;width:18px;line-height:18px;font-size:13px}

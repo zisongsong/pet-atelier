@@ -5,7 +5,7 @@ window.liveCards=(()=>{
  const url=new URL('.',document.currentScript.src)
  const load=relative=>new Promise((resolve,reject)=>{
    const part=document.createElement('script')
-   part.src=new URL(relative,url)
+   part.src=new URL(relative+'?v=gesture-1231a',url)
    part.onload=()=>{part.remove();resolve()}
    part.onerror=()=>{part.remove();reject(Error('未找到 '+relative))}
    document.head.append(part)
@@ -66,6 +66,7 @@ window.liveCards=(()=>{
  const sources=new Map()
  const study=true
  function pull(i){
+  if(i>=20)return Promise.resolve({src:data.landscapes[i]})
   if(study&&i===7){
     if(!sources.has(i))sources.set(i,Promise.all([
       load('../../../portrait/夜离/雪夜.js'),
@@ -124,11 +125,16 @@ window.liveCards=(()=>{
    const host=main.querySelector('.vista'),token=++stamp
    cancelAnimationFrame(raf);raf=0;last=null;target=null
    if(!host||still){id=-1;motor=null;px=py=0;return}
-   const i=+host.dataset.art,portrait=media.matches,key=(portrait?'p':'')+String(i).padStart(2,'0')
+   const i=+host.dataset.art,cloth=host.dataset.cloth??'-1',portrait=i<20&&media.matches&&!host.hasAttribute('data-wide'),key=(portrait?'p':'')+String(i).padStart(2,'0')
+   if(i>=20&&window.storyExtras?.[i]){
+     faces[key]=window.storyExtras[i].face
+     tones[i]=window.storyExtras[i].tone||'fire'
+   }
    if(!faces[key])return
    // Moving from the introduction into the scene must not flash a still frame.
-   if(id===i&&el?.dataset.card===key&&!el.hidden&&gl){
-     host.append(el,light);target=host;motor?.cue(.58)
+   if(id===i&&el?.dataset.card===key&&el.dataset.cloth===cloth&&!el.hidden&&gl){
+     host.append(el,light);target=host
+     if(main.classList.contains('story'))motor?.wake()
      if(!document.hidden)raf=requestAnimationFrame(run)
      return
    }
@@ -136,8 +142,8 @@ window.liveCards=(()=>{
      const [plate]=await Promise.all([pull(i),loadRig().catch(e=>console.warn(e))])
      const parts=plate.face?window.portraitSnow:null
      const [im,mask,expression]=await Promise.all([
-       decode(plate.face||!portrait?plate.src:art[i]),decode(parts?.matte||plate[key]),
-       parts?.expression?decode(parts.expression):null
+       decode(+cloth>=0&&window.DressArt?.url(i,+cloth,portrait)||(plate.face||!portrait?plate.src:art[i])),decode(parts?.matte||plate[key]||window.extraMattes?.[key]),
+       parts?.expression?decode(parts.expression):[1,5].includes(i)&&window.awakeEyes?decode(window.awakeEyes):null
      ])
      if(token!==stamp||!host.isConnected)return
      if(!el)makeRenderer()
@@ -145,6 +151,8 @@ window.liveCards=(()=>{
      if(id!==i){clock=0;px=py=0;motor=null}
      if(el.dataset.engine==='webgl')motor??=PortraitStage.motor(i)
      else motor=null
+     if(main.classList.contains('story'))motor?.wake()
+     el.dataset.cloth=cloth
      gl.bind(im,mask,faces[key],i,plate.hand,parts?.marks||window.portraitPoints?.[key],expression)
      light.width=Math.min(1060,im.width);light.height=Math.round(light.width*im.height/im.width)
      light.dataset.card=el.dataset.card=key
@@ -169,8 +177,10 @@ window.liveCards=(()=>{
    function touchZone(e){
      if(!study||!motor||id!==7||!target||dialog.open||!e.target.closest('.storyStart')||e.target.closest('button,a'))return ''
      const r=el.getBoundingClientRect(),z=Math.max(r.width/el.width,r.height/el.height)
-     const x=(e.clientX-r.x-(r.width-el.width*z)*.54)/z
-     const y=(e.clientY-r.y-(r.height-el.height*z)*.38)/z
+     if(e.clientY<r.top||e.clientY>=r.bottom)return ''
+     const [left,top]=getComputedStyle(el).objectPosition.split(' ').map(p=>parseFloat(p)/100)
+     const x=(e.clientX-r.x-(r.width-el.width*z)*left)/z
+     const y=(e.clientY-r.y-(r.height-el.height*z)*top)/z
      if(Math.hypot((x-368)/298,(y-733)/235)<1)return 'palm'
      if(Math.hypot((x-883)/303,(y-273)/328)<1)return 'face'
      return ''
@@ -191,5 +201,5 @@ window.liveCards=(()=>{
    document.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')release()},{passive:true})
    document.addEventListener('pointercancel',release,{passive:true})
  }
- return {watch,mount,beat(){motor?.cue(.88)},preload:i=>Promise.all([pull(i),loadRig()]).catch(()=>{})}
+ return {watch,mount,beat(){motor?.wake();motor?.cue(id===7?.88:.26)},preload:i=>Promise.all([pull(i),loadRig()]).catch(()=>{})}
 })()
